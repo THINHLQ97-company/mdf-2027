@@ -30,6 +30,19 @@ a { color: var(--cyan-soft); }
 #ev-dlg { width: min(1100px, 94vw); padding: 16px; border: 0; border-radius: 16px; background: #fff; color: #1c2440; }
 #ev-dlg::backdrop { background: rgba(3,6,24,.78); }
 #ev-dlg img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.ev-hd { display: flex; justify-content: space-between; gap: 16px; padding: 6px 44px 6px 8px; }
+.ev-hd h3 { margin: 0; font: 700 22px/28px 'Be Vietnam Pro', sans-serif; color: #0b1440; } .ev-hd p { margin: 2px 0 0; font-size: 14px; color: #5a6390; }
+.ev-src { font-size: 12px; line-height: 17px; color: #7a8199; text-align: right; } .ev-src b { font: 600 13px 'Be Vietnam Pro', sans-serif; color: #0b1440; }
+.ev-chart { position: relative; margin-top: 6px; } .ev-chart svg { display: block; width: 100%; height: auto; touch-action: pan-y; } .ev-chart svg:focus { outline: none; } .ev-chart svg:focus-visible { outline: 2px solid #7c3aed; outline-offset: 4px; border-radius: 6px; }
+.ev-chart .hit { fill: transparent; cursor: crosshair; }
+.ev-tip { position: absolute; pointer-events: none; transform: translate(-50%, -100%); margin-top: -10px; padding: 7px 11px; border-radius: 10px; background: #0b1440; color: #fff; font-size: 13px; line-height: 17px; white-space: nowrap; box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.ev-tip b { display: block; font: 700 16px 'Be Vietnam Pro', sans-serif; }
+.ev-mon { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 8px 0; } .ev-mon div { flex: 1 1 110px; background: #f4f6fb; border-radius: 10px; padding: 7px 11px; } .ev-mon span { display: block; font-size: 12px; color: #7a8199; } .ev-mon b { font: 700 17px 'Be Vietnam Pro', sans-serif; color: #0b1440; }
+@media (max-width: 640px) { #ev-dlg { padding: 12px; } .ev-hd { flex-direction: column; gap: 6px; padding: 4px 44px 4px 4px; } .ev-hd h3 { font-size: 19px; line-height: 25px; } .ev-hd p { font-size: 13px; } .ev-src { text-align: left; } .ev-mon { margin: 8px 4px 0; } .ev-mon div { flex-basis: 30%; padding: 6px 9px; } .ev-mon b { font-size: 15px; } }
+#ev-dlg p.ev-note { margin: 10px 8px 2px; font-size: 12.5px; color: #7a8199; }
+.bars div[data-tip] { position: relative; cursor: default; }
+.bars div[data-tip]:hover::after, .bars div[data-tip]:focus::after { content: attr(data-tip); position: absolute; right: 0; bottom: calc(100% + 4px); padding: 5px 10px; border-radius: 8px; background: #fff; color: #0b1440; font: 600 13px 'Be Vietnam Pro', sans-serif; white-space: nowrap; box-shadow: 0 6px 16px rgba(0,0,0,.3); z-index: 2; }
+.bars div[data-tip]:hover i { filter: brightness(1.25); }
 #ev-dlg p { margin: 10px 4px 0; font-size: 13px; color: #5a6390; } #ev-dlg code { font-size: 12px; background: #f1f3f8; padding: 1px 5px; border-radius: 4px; }
 #ev-dlg .x { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #0b1440; color: #fff; font-size: 20px; cursor: pointer; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
@@ -109,30 +122,36 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
       <div class="card stat"><b>5,100</b><span>members who posted or commented in 28 days</span></div>
     </div>
     <div class="grid g2" style="margin-top:14px">
-      <div class="card" id="evidence-members"><h3 class="ch">New members per month <button class="eye" type="button" data-ev="/group-proposal/evidence-members.png" data-alt="New members per day. Source: Facebook Group Dashboard: Vibe Coding Chưa?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
+      <div class="card" id="evidence-members"><h3 class="ch">New members per month <button class="eye" type="button" data-kind="members" data-ev="/group-proposal/evidence-members.png" data-alt="New members per day. Source: Facebook Group Dashboard: Vibe Coding Chưa?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
         <div class="bars">
-          <div><span>Sep 2026</span><i style="width:33%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>5,432</span></div>
-          <div><span>Oct 2026</span><i style="width:75%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>12,416</span></div>
-          <div><span>Nov 2026*</span><i style="width:100%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>16,538</span></div>
+          <div tabindex="0" data-tip="September 2026: 5,432 new members"><span>Sep 2026</span><i style="width:33%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>5,432</span></div>
+          <div tabindex="0" data-tip="October 2026: 12,416 new members"><span>Oct 2026</span><i style="width:75%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>12,416</span></div>
+          <div tabindex="0" data-tip="1–27 November 2026: 16,538 new members"><span>Nov 2026*</span><i style="width:100%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>16,538</span></div>
         </div>
         <p class="tot">Total members: <b>0</b> in April 2026 → <b>≈17K</b> on 1 Sep → <b>≈22K</b> → <b>≈35K</b> → <b class="now">51,130</b> on 30 Nov. 51K members in under 8 months; three times bigger since September.</p>
       </div>
-      <div class="card" id="evidence-views"><h3 class="ch">Monthly post views <button class="eye" type="button" data-ev="/group-proposal/evidence-views.png" data-alt="Daily post views. Source: Facebook Group Dashboard: Vibe Coding Chưa?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
+      <div class="card" id="evidence-views"><h3 class="ch">Monthly post views <button class="eye" type="button" data-kind="views" data-ev="/group-proposal/evidence-views.png" data-alt="Daily post views. Source: Facebook Group Dashboard: Vibe Coding Chưa?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
         <div class="bars">
-          <div><span>Apr 2026</span><i style="width:2px"></i><span>&lt;0.01M</span></div>
-          <div><span>May 2026</span><i style="width:2px"></i><span>0.01M</span></div>
-          <div><span>Jun 2026</span><i style="width:7.5%"></i><span>0.17M</span></div>
-          <div><span>Jul 2026</span><i style="width:66%"></i><span>1.46M</span></div>
-          <div><span>Aug 2026</span><i style="width:37%"></i><span>0.81M</span></div>
-          <div><span>Sep 2026</span><i style="width:44%"></i><span>0.96M</span></div>
-          <div><span>Oct 2026</span><i style="width:55%"></i><span>1.22M</span></div>
-          <div><span>Nov 2026*</span><i style="width:100%"></i><span>2.20M</span></div>
+          <div tabindex="0" data-tip="April 2026: 47 views"><span>Apr 2026</span><i style="width:2px"></i><span>&lt;0.01M</span></div>
+          <div tabindex="0" data-tip="May 2026: 8,929 views"><span>May 2026</span><i style="width:2px"></i><span>0.01M</span></div>
+          <div tabindex="0" data-tip="June 2026: 165,725 views"><span>Jun 2026</span><i style="width:7.5%"></i><span>0.17M</span></div>
+          <div tabindex="0" data-tip="July 2026: 1,455,744 views"><span>Jul 2026</span><i style="width:66%"></i><span>1.46M</span></div>
+          <div tabindex="0" data-tip="August 2026: 810,856 views"><span>Aug 2026</span><i style="width:37%"></i><span>0.81M</span></div>
+          <div tabindex="0" data-tip="September 2026: 957,526 views"><span>Sep 2026</span><i style="width:44%"></i><span>0.96M</span></div>
+          <div tabindex="0" data-tip="October 2026: 1,217,144 views"><span>Oct 2026</span><i style="width:55%"></i><span>1.22M</span></div>
+          <div tabindex="0" data-tip="1–27 November 2026: 2,198,229 views"><span>Nov 2026*</span><i style="width:100%"></i><span>2.20M</span></div>
         </div>
         <p class="tot">From almost zero in April to 2.2 million views a month; up 2.7× since August.</p>
       </div>
     </div>
     <p class="note">Source: Facebook Group Dashboard: Vibe Coding Chưa?, data as of 30 November 2026. Press <b>Source</b> to see the daily figures. *November up to the 27th. Member totals before 30 November are estimated from daily joins; leaves are not reported.</p>
-    <dialog id="ev-dlg" aria-label="Source data"><button class="x" type="button" aria-label="Close">×</button><img alt=""><p>Source: Facebook Group Dashboard: Vibe Coding Chưa?. Each bar is one day.</p></dialog>
+    <dialog id="ev-dlg" aria-labelledby="ev-title"><button class="x" type="button" aria-label="Close">×</button>
+      <div class="ev-hd"><div><h3 id="ev-title"></h3><p id="ev-sub"></p></div><div class="ev-src">Source<br><b>Facebook Group Dashboard: Vibe Coding Chưa?</b><br>data as of 30 Nov 2026</div></div>
+      <div class="ev-chart" id="ev-chart"><div class="ev-tip" id="ev-tip" role="status" aria-live="polite" hidden></div></div>
+      <img id="ev-img" alt="" hidden>
+      <div class="ev-mon" id="ev-mon"></div>
+      <p class="ev-note" id="ev-note"></p>
+    </dialog>
   </section>
 
   <section id="opportunity">
@@ -199,13 +218,67 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
 </main>
 <script>
 (function () {
-  var d = document.getElementById('ev-dlg'); if (!d) return;
-  var img = d.querySelector('img');
-  document.querySelectorAll('[data-ev]').forEach(function (b) {
-    b.addEventListener('click', function () { img.src = b.getAttribute('data-ev'); img.alt = b.getAttribute('data-alt'); if (d.showModal) d.showModal(); else window.open(img.src, '_blank'); });
-  });
-  d.querySelector('.x').addEventListener('click', function () { d.close(); });
-  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  var dlg = document.getElementById('ev-dlg'); if (!dlg) return;
+  var box = document.getElementById('ev-chart'), tip = document.getElementById('ev-tip'), img = document.getElementById('ev-img');
+  var NS = 'http://www.w3.org/2000/svg', data = null;
+  var CFG = {
+    members: { key: 'joined', from: '2026-09-01', color: '#6d28d9', hi: '#3b0f8a', unit: 'new members', title: 'New members per day', note: 'Monthly totals of daily new members. Total members on 30 Nov 2026: 51,130. Daily join data is available from September 2026. *November up to the 27th.' },
+    views: { key: 'viewed', from: null, color: '#0e7490', hi: '#083f52', unit: 'post views', title: 'Post views per day', note: 'Monthly totals of daily post views. *November up to the 27th.' }
+  };
+  var fmt = function (n) { return n.toLocaleString('en-US'); };
+  var gb = function (d, o) { return d.toLocaleDateString('en-GB', o).replace('Sept', 'Sep'); };
+  var short = function (v) { return v >= 1000 ? (v / 1000).toLocaleString('en-US', { maximumFractionDigits: 1 }) + 'K' : String(v); };
+  function el(tag, at) { var e = document.createElementNS(NS, tag); for (var k in at) e.setAttribute(k, at[k]); return e; }
+  function draw(kind) {
+    var c = CFG[kind], start = new Date(data.start + 'T00:00:00Z'), pts = [];
+    data[c.key].forEach(function (v, i) { var d = new Date(start.getTime() + i * 864e5); if (!c.from || d >= new Date(c.from + 'T00:00:00Z')) pts.push({ d: d, v: v }); });
+    var narrow = box.clientWidth < 640, W = narrow ? 560 : 1100, H = narrow ? 380 : 360, L = narrow ? 44 : 64, R = 10, T = 16, B = 40, n = pts.length, mx = Math.max.apply(null, pts.map(function (p) { return p.v; }));
+    var step = Math.pow(10, String(Math.floor(mx)).length - 1), top = (Math.floor(mx / step) + 1) * step, bw = (W - L - R) / n, ph = H - T - B;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', tabindex: '0', 'aria-label': c.title + ', ' + n + ' days. Use left and right arrow keys to read each day.' });
+    for (var k = 0; k <= 4; k++) { var y = T + ph * k / 4; svg.appendChild(el('line', { x1: L, x2: W - R, y1: y, y2: y, stroke: '#e6e9f2' })); var t = el('text', { x: L - 8, y: y + 4, 'text-anchor': 'end', 'font-size': 12, fill: '#7a8199' }); t.textContent = short(top * (4 - k) / 4); svg.appendChild(t); }
+    var bars = [];
+    pts.forEach(function (p, i) {
+      var h = ph * p.v / top, x = L + i * bw;
+      var r = el('rect', { x: (x + 0.6).toFixed(1), y: (H - B - h).toFixed(1), width: Math.max(bw - 1.2, 1).toFixed(1), height: h.toFixed(1), rx: 1.5, fill: c.color }); svg.appendChild(r); bars.push(r);
+      if (p.d.getUTCDate() === 1 || i === 0) { svg.appendChild(el('line', { x1: x, x2: x, y1: H - B, y2: H - B + 6, stroke: '#b8bfd0' })); var lb = el('text', { x: x + 4, y: H - B + 20, 'font-size': 12.5, fill: '#5a6390' }); lb.textContent = p.d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); svg.appendChild(lb); }
+    });
+    svg.appendChild(el('line', { x1: L, x2: W - R, y1: H - B, y2: H - B, stroke: '#b8bfd0' }));
+    var cur = -1;
+    function show(i) {
+      if (i < 0 || i >= n) return; if (cur >= 0) bars[cur].setAttribute('fill', c.color); cur = i; bars[i].setAttribute('fill', c.hi);
+      var p = pts[i], bx = svg.getBoundingClientRect(), sc = bx.width / W, by = Math.min(H - B - ph * p.v / top, H - B - 8);
+      tip.innerHTML = '<b>' + fmt(p.v) + ' ' + c.unit + '</b>' + gb(p.d, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+      tip.hidden = false;
+      var cx = (L + (i + 0.5) * bw) * sc, half = tip.offsetWidth / 2;
+      tip.style.left = Math.min(Math.max(cx, half + 4), bx.width - half - 4) + 'px'; tip.style.top = (by * sc) + 'px';
+    }
+    function hide() { if (cur >= 0) bars[cur].setAttribute('fill', c.color); cur = -1; tip.hidden = true; }
+    var hit = el('rect', { class: 'hit', x: L, y: T, width: W - L - R, height: ph });
+    svg.appendChild(hit);
+    function at(e) { var bx = svg.getBoundingClientRect(); var x = (e.clientX - bx.left) * W / bx.width; show(Math.floor((x - L) / bw)); }
+    hit.addEventListener('pointermove', at); hit.addEventListener('pointerdown', at); hit.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(); });
+    svg.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); show(cur < 0 ? n - 1 : cur + (e.key === 'ArrowRight' ? 1 : -1)); } if (e.key === 'Escape' && cur >= 0) { e.stopPropagation(); hide(); } });
+    svg.addEventListener('blur', hide);
+    box.querySelectorAll('svg').forEach(function (s) { s.remove(); }); box.insertBefore(svg, tip); tip.hidden = true;
+    var mon = {}, order = [];
+    pts.forEach(function (p) { var k = p.d.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' }); if (!(k in mon)) { mon[k] = 0; order.push(k); } mon[k] += p.v; });
+    document.getElementById('ev-mon').innerHTML = order.map(function (k, i) { return '<div><span>' + k + (i === order.length - 1 ? '*' : '') + '</span><b>' + fmt(mon[k]) + '</b></div>'; }).join('');
+    document.getElementById('ev-title').textContent = c.title;
+    var a = pts[0].d, z = pts[n - 1].d, o = { day: 'numeric', month: 'short', timeZone: 'UTC' };
+    document.getElementById('ev-sub').textContent = '“Vibe Coding Chưa?” · ' + gb(a, o) + ' – ' + gb(z, o) + ' 2026 · hover or tap a bar';
+    document.getElementById('ev-note').textContent = c.note;
+  }
+  function open(b) {
+    var kind = b.getAttribute('data-kind');
+    var go = function () { img.hidden = true; box.hidden = false; draw(kind); };
+    var fallback = function () { box.hidden = true; img.src = b.getAttribute('data-ev'); img.alt = b.getAttribute('data-alt'); img.hidden = false; document.getElementById('ev-title').textContent = ''; document.getElementById('ev-sub').textContent = ''; document.getElementById('ev-mon').innerHTML = ''; document.getElementById('ev-note').textContent = ''; };
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    if (data) return go();
+    fetch('/group-proposal/group-data.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { data = j; go(); }).catch(fallback);
+  }
+  document.querySelectorAll('[data-kind]').forEach(function (b) { b.addEventListener('click', function () { open(b); }); });
+  dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
 })();
 </script>
 <script>
