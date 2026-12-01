@@ -23,6 +23,15 @@ body { margin: 0; color: var(--body); font: 400 16px/1.6 Barlow, Arial, sans-ser
 a { color: var(--cyan-soft); }
 :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .shot { margin: 16px 0 0; } .shot img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(127,231,255,.18); } .shot figcaption { margin-top: 8px; font-size: 13px; color: #8f9bd0; text-align: center; }
+.ch { display: flex; align-items: center; gap: 10px; }
+.eye { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 9px; border-radius: 99px; border: 1px solid rgba(127,231,255,.45); background: rgba(127,231,255,.12); color: #7fe7ff; font: 600 13px 'Be Vietnam Pro', sans-serif; cursor: pointer; }
+.eye svg { width: 18px; height: 18px; } .eye:hover { background: rgba(127,231,255,.22); } .eye:focus-visible { outline: 2px solid #7fe7ff; outline-offset: 2px; }
+.tot { font-size: 14px; color: var(--mute); margin: 12px 0 0; } .tot b { color: #fff; } .tot b.now { color: #a78bfa; }
+#ev-dlg { width: min(1100px, 94vw); padding: 16px; border: 0; border-radius: 16px; background: #fff; color: #1c2440; }
+#ev-dlg::backdrop { background: rgba(3,6,24,.78); }
+#ev-dlg img { display: block; width: 100%; height: auto; border-radius: 8px; }
+#ev-dlg p { margin: 10px 4px 0; font-size: 13px; color: #5a6390; } #ev-dlg code { font-size: 12px; background: #f1f3f8; padding: 1px 5px; border-radius: 4px; }
+#ev-dlg .x { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #0b1440; color: #fff; font-size: 20px; cursor: pointer; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 h1, h2, h3 { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
 h2 { font-size: 28px; line-height: 36px; margin-bottom: 8px; }
@@ -99,16 +108,28 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
       <div class="card stat"><b>2.2M</b><span>post views in the last 28 days</span></div>
       <div class="card stat"><b>5,100</b><span>members who posted or commented in 28 days</span></div>
     </div>
-    <div class="card" style="margin-top:14px"><h3>Monthly post views</h3>
-      <div class="bars">
-        <div><span>Jul 2026</span><i style="width:66%"></i><span>1.46M</span></div>
-        <div><span>Aug 2026</span><i style="width:37%"></i><span>0.81M</span></div>
-        <div><span>Sep 2026</span><i style="width:44%"></i><span>0.96M</span></div>
-        <div><span>Oct 2026</span><i style="width:55%"></i><span>1.22M</span></div>
-        <div><span>Nov 2026*</span><i style="width:100%"></i><span>2.20M</span></div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card" id="evidence-members"><h3 class="ch">New members per month <button class="eye" type="button" data-ev="/group-proposal/evidence-members.png" data-alt="New members per day, from the Facebook Group Insights export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
+        <div class="bars">
+          <div><span>Sep 2026</span><i style="width:33%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>5,432</span></div>
+          <div><span>Oct 2026</span><i style="width:75%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>12,416</span></div>
+          <div><span>Nov 2026*</span><i style="width:100%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>16,538</span></div>
+        </div>
+        <p class="tot">Total members: <b>≈17K</b> on 1 Sep → <b>≈22K</b> → <b>≈35K</b> → <b class="now">51,130</b> on 30 Nov. Three times bigger in three months.</p>
       </div>
-      <p class="note">Source: Facebook Group Insights export, 30 November 2026. *November up to the 27th. Engagement by topic is measured on the 117 top posts of the last 28 days.</p>
+      <div class="card" id="evidence-views"><h3 class="ch">Monthly post views <button class="eye" type="button" data-ev="/group-proposal/evidence-views.png" data-alt="Daily post views, from the Facebook Group Insights export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
+        <div class="bars">
+          <div><span>Jul 2026</span><i style="width:66%"></i><span>1.46M</span></div>
+          <div><span>Aug 2026</span><i style="width:37%"></i><span>0.81M</span></div>
+          <div><span>Sep 2026</span><i style="width:44%"></i><span>0.96M</span></div>
+          <div><span>Oct 2026</span><i style="width:55%"></i><span>1.22M</span></div>
+          <div><span>Nov 2026*</span><i style="width:100%"></i><span>2.20M</span></div>
+        </div>
+        <p class="tot">More members, and more of them reading: views per month up 2.7× since August.</p>
+      </div>
     </div>
+    <p class="note">Source: Facebook Group Insights export, 30 November 2026. Press <b>Source</b> to see the daily figures. *November up to the 27th. Member totals before 30 November are estimated from daily joins; leaves are not reported.</p>
+    <dialog id="ev-dlg" aria-label="Source data"><button class="x" type="button" aria-label="Close">×</button><img alt=""><p>Charts drawn from the official export file <code>Facebook_Group_Insights_11-30-2026.xlsx</code>, sheet “Daily numbers”. Each bar is one day.</p></dialog>
   </section>
 
   <section id="opportunity">
@@ -173,6 +194,17 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
 
   <footer>Mat Bao Corporation · 12A Nui Thanh St., Tan Binh Ward, HCMC, Vietnam · marcom@matbao.com · Figures from Facebook Group Insights (export of 30 Nov 2026). Prices exclude taxes and bank charges. Also see the <a href="/">MDF Program 2027</a>.</footer>
 </main>
+<script>
+(function () {
+  var d = document.getElementById('ev-dlg'); if (!d) return;
+  var img = d.querySelector('img');
+  document.querySelectorAll('[data-ev]').forEach(function (b) {
+    b.addEventListener('click', function () { img.src = b.getAttribute('data-ev'); img.alt = b.getAttribute('data-alt'); if (d.showModal) d.showModal(); else window.open(img.src, '_blank'); });
+  });
+  d.querySelector('.x').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+})();
+</script>
 <script>
 (function () {
   var started = Date.now(), f = document.getElementById('gp-form'), msg = document.getElementById('gp-msg');
