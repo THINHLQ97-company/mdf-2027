@@ -667,9 +667,11 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 
   /* ── Domain Summit hub ── */
   var SM_ST = { todo: 'Chưa gặp', booked: 'Đã hẹn', met: 'Đã gặp', follow: 'Cần follow-up', won: 'Đã chốt', lost: 'Không quan tâm' };
-  var SM_GROUP = { mdf: 'Registry tài trợ MDF', connector: 'Người kết nối', later: 'Để sau' };
+  var SM_GROUP = { sponsor: 'Nhà tài trợ chuyến đi', mdf: 'Registry tài trợ MDF', connector: 'Người kết nối', later: 'Để sau' };
+  var SM_ORD = { sponsor: 0, mdf: 1, connector: 2, later: 3 };
+  function smIn(x, f) { return f === 'all' || (f === 'meet' ? (x.group === 'sponsor' || x.group === 'mdf') : x.group === f); }
   var SM_BAR = { A: '#157f3b', B: '#a15c00', C: '#646d8f', D: '#646d8f' };
-  var smFilter = 'mdf';
+  var smFilter = 'meet';
   function vbClass(v) { return v === 'Có' ? 'vb-yes' : v === 'Cân nhắc' ? 'vb-maybe' : 'vb-no'; }
   function vSummit() {
     var sm = D.summit || { items: [] }, it = sm.items || [], gi = D.groupInterest || [];
@@ -681,12 +683,12 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
     h += '<div class="kpis">' + kpi('Registry mục tiêu', String(cnt(function (x) { return x.group === 'mdf'; })), 'tài trợ được MDF') + kpi('Đã gặp', String(cnt(function (x) { return ['met', 'follow', 'won', 'lost'].indexOf(x.status) >= 0; })), 'trên ' + it.length + ' mục') +
       kpi('Cần follow-up', String(cnt(function (x) { return x.status === 'follow'; })), 'sau sự kiện') + kpi('Đã chốt', String(cnt(function (x) { return x.status === 'won'; })), 'MDF hoặc Vibe Tết') +
       kpi('Quan tâm Vibe Tết', String(gi.length), 'từ trang /group-proposal') + '</div>';
-    h += '<div class="filters">' + ['mdf', 'connector', 'later', 'all'].map(function (k) { return '<button class="chip' + (smFilter === k ? ' on' : '') + '" data-smf="' + k + '">' + (k === 'all' ? 'Tất cả' : SM_GROUP[k]) + ' (' + (k === 'all' ? it.length : cnt(function (x) { return x.group === k; })) + ')</button>'; }).join('') + '</div>';
-    var list = it.filter(function (x) { return smFilter === 'all' || x.group === smFilter; }).sort(function (a, b) { return (a.priority || 'D').localeCompare(b.priority || 'D'); });
+    h += '<div class="filters">' + ['meet', 'connector', 'later', 'all'].map(function (k) { return '<button class="chip' + (smFilter === k ? ' on' : '') + '" data-smf="' + k + '">' + (k === 'all' ? 'Tất cả' : k === 'meet' ? 'Cần gặp' : SM_GROUP[k]) + ' (' + cnt(function (x) { return smIn(x, k); }) + ')</button>'; }).join('') + '</div>';
+    var list = it.filter(function (x) { return smIn(x, smFilter); }).sort(function (a, b) { return ((SM_ORD[a.group] || 0) - (SM_ORD[b.group] || 0)) || (a.priority || 'D').localeCompare(b.priority || 'D'); });
     h += '<div class="sm-cards">' + list.map(function (x) {
       var ppl = (x.people || []).map(function (p) { return esc(p.name); }).join(', ') || esc(x.contactNote || '—');
       var care = String(x.care || '').split('\n').slice(0, 2).join('\n');
-      return '<div class="sm-card" data-sm="' + esc(x.key) + '"><div class="bar" style="background:' + (SM_BAR[x.priority] || '#646d8f') + '"><b>' + esc(x.company) + '</b><span class="chip-rel">' + esc(x.relation || '') + '</span><span class="pr">' + esc(x.priority || '') + '</span></div>' +
+      return '<div class="sm-card" data-sm="' + esc(x.key) + '"><div class="bar" style="background:' + (x.group === 'sponsor' ? '#b45309' : SM_BAR[x.priority] || '#646d8f') + '"><b>' + esc(x.company) + '</b><span class="chip-rel">' + esc(x.relation || '') + '</span><span class="pr">' + esc(x.priority || '') + '</span></div>' +
         '<div class="bd">' + (x.tlds && x.tlds.charAt(0) !== '—' ? '<div class="sm-tlds">' + esc(x.tlds) + '</div>' : '') + '<div><span class="lbl">Người gặp</span><br>' + ppl + (x.events ? '<span class="s" style="display:block;color:var(--mute);font-size:12px">' + esc(x.events) + '</span>' : '') + '</div>' +
         '<div><span class="lbl">Mục tiêu</span><br>' + esc(x.goal || '') + '</div>' +
         (care ? '<div class="care">' + esc(care) + '</div>' : '') +
