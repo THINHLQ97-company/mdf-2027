@@ -128,6 +128,18 @@ ${regs.length > 1 ? `<tr><td colspan="2" style="${cell}border-top:1px solid ${C.
 
   return {
     obligationHtml, obligationLink, layout,
+    // Team notice: a registry left its details on /group-proposal.
+    groupInterest(x, s) {
+      const pk = { title: 'Title Partner ($3,000)', builder: 'Builder Partner ($1,500)', drop: 'Domain Drop ($600)', unsure: 'Not sure yet' }[x.pkg] || x.pkg;
+      return {
+        tag: 'group-interest', to: s.teamEmails, replyTo: x.email,
+        subject: `[Vibe Tết] ${x.registry} quan tâm: ${pk}`,
+        html: layout('Vibe Tết interest', eyebrow('Vibe Tết Launch Month') + h1(`${esc(x.registry)} quan tâm chương trình group`) +
+          p(`<b>Gói:</b> ${esc(pk)}<br><b>Người liên hệ:</b> ${esc(x.name)} · ${esc(x.email)}`) + (x.message ? p(`<b>Lời nhắn:</b><br>${esc(x.message).replace(/\n/g, '<br>')}`) : '') +
+          p('Xem và cập nhật trạng thái trong dashboard, tab Domain Summit.')),
+        text: `${x.registry} quan tâm Vibe Tết: ${pk}. ${x.name} <${x.email}>. ${x.message || ''}`
+      };
+    },
     // Standard obligation for a plan, optionally without the bundle and/or with the cart suggestion instead (custom deals).
     obligationSections(plan, opts) {
       opts = opts || {};

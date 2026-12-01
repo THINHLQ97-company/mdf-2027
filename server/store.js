@@ -35,6 +35,8 @@ function createStore(file) {
   if ((db.settings.schema || 1) < 2) { if (db.settings.maxActivePerDomain === 2) db.settings.maxActivePerDomain = 6; db.settings.schema = 2; }
   db.audit = db.audit || [];
   db.mailLog = db.mailLog || [];
+  db.groupInterest = db.groupInterest || [];
+  db.summit = db.summit || { event: null, items: [] };
 
   let queue = Promise.resolve();
   function save() {

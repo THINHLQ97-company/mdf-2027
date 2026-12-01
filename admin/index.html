@@ -159,6 +159,25 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 .plans-edit td { padding: 5px 4px; border: 0; }
 .plans-edit input { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px; border: 1px solid var(--line); border-radius: 6px; text-align: right; font-variant-numeric: tabular-nums; }
 .hint { font-size: 12px; color: var(--mute); }
+/* Domain Summit hub */
+.sm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 14px; }
+.sm-card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+.sm-card .bar { padding: 10px 14px; color: #fff; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sm-card .bar b { font: 700 16px/22px var(--f-display); }
+.sm-card .bar .pr { margin-left: auto; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.18); padding: 2px 8px; border-radius: 99px; }
+.sm-card .bd { padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; flex: 1; }
+.sm-card .lbl { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--mute); }
+.sm-card .care { background: #fff8e6; border-left: 3px solid #f5b400; padding: 8px 10px; border-radius: 0 8px 8px 0; white-space: pre-line; }
+.sm-card .ft { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); background: #fafbfe; }
+.sm-card .ft textarea { grid-column: 1 / -1; min-height: 44px; }
+.sm-card select, .sm-card input, .sm-card textarea { width: 100%; padding: 7px 9px; border: 1px solid var(--line); border-radius: 8px; font-size: 13px; background: #fff; }
+.chip-rel { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.2); }
+.vb-yes { background: #e2f6e9; color: #157f3b; } .vb-maybe { background: #fff1d6; color: #a15c00; } .vb-no { background: #fde7e5; color: #b42318; }
+.st-todo { background: #eef0f5; } .st-booked { background: #e6f6fa; } .st-met { background: #e6ecff; } .st-follow { background: #fff1d6; } .st-won { background: #e2f6e9; } .st-lost { background: #fde7e5; }
+.sm-brief dl { display: grid; grid-template-columns: 150px 1fr; gap: 8px 14px; margin: 12px 0; font-size: 14px; }
+.sm-brief dt { font-weight: 700; color: var(--mute); font-size: 12px; text-transform: uppercase; letter-spacing: .5px; }
+.sm-brief dd { margin: 0; white-space: pre-line; }
+@media (max-width: 760px) { .sm-cards { grid-template-columns: 1fr; } .sm-brief dl { grid-template-columns: 1fr; } }
 /* Outreach schedule */
 .waves { display: grid; gap: 10px; margin-bottom: 22px; }
 .wave { display: grid; grid-template-columns: 104px minmax(0, 1fr) auto; gap: 16px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--line); border-radius: 12px; padding: 14px 16px; }
@@ -273,6 +292,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
     <button class="tab" data-tab="finance">MDF theo đối tác</button>
     <button class="tab" data-tab="outreach">Lịch gửi email <span class="count hidden" id="wave-count"></span></button>
     <button class="tab" data-tab="reports">Báo cáo 2026</button>
+    <button class="tab" data-tab="summit">Domain Summit <span class="count hidden" id="gi-count"></span></button>
     <button class="tab" data-tab="settings">Cài đặt chương trình</button>
     <button class="tab" data-tab="mail">Email đã gửi</button>
     <button class="tab" data-tab="audit">Nhật ký</button>
@@ -434,6 +454,8 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
       $('#me').textContent = 'Đang đăng nhập: ' + d.me;
       var todo = d.registrations.filter(function (r) { return r.status === 'on_hold'; }).length;
       $('#todo-count').textContent = todo; $('#todo-count').classList.toggle('hidden', !todo);
+      var giNew = (d.groupInterest || []).filter(function (g) { return g.status === 'new'; }).length;
+      $('#gi-count').textContent = giNew; $('#gi-count').classList.toggle('hidden', !giNew);
       var dueW = d.outreach ? d.outreach.waves.filter(function (w) { return w.status === 'todo' && w.due; }).length : 0;
       $('#wave-count').textContent = dueW; $('#wave-count').classList.toggle('hidden', !dueW);
       render();
@@ -447,7 +469,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 
   function render() {
     var c = $('#content');
-    c.innerHTML = ({ overview: vOverview, regs: vRegs, finance: vFinance, outreach: vOutreach, reports: vReports, settings: vSettings, mail: vMail, audit: vAudit })[tab]();
+    c.innerHTML = ({ overview: vOverview, regs: vRegs, finance: vFinance, outreach: vOutreach, reports: vReports, summit: vSummit, settings: vSettings, mail: vMail, audit: vAudit })[tab]();
     bind(c);
   }
 
@@ -642,6 +664,72 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
     });
   }
 
+  /* ── Domain Summit hub ── */
+  var SM_ST = { todo: 'Chưa gặp', booked: 'Đã hẹn', met: 'Đã gặp', follow: 'Cần follow-up', won: 'Đã chốt', lost: 'Không quan tâm' };
+  var SM_GROUP = { mdf: 'Registry tài trợ MDF', connector: 'Người kết nối', later: 'Để sau' };
+  var SM_BAR = { A: '#157f3b', B: '#a15c00', C: '#646d8f', D: '#646d8f' };
+  var smFilter = 'mdf';
+  function vbClass(v) { return v === 'Có' ? 'vb-yes' : v === 'Cân nhắc' ? 'vb-maybe' : 'vb-no'; }
+  function vSummit() {
+    var sm = D.summit || { items: [] }, it = sm.items || [], gi = D.groupInterest || [];
+    var cnt = function (f) { return it.filter(f).length; };
+    var ev = sm.event || {};
+    var h = '<div class="head"><h1>Domain Summit</h1><span class="sub">' + esc(ev.name || 'Chưa nhập danh sách') + (ev.when ? ' · ' + esc(ev.when) : '') + '</span>' +
+      '<div class="right"><a class="btn" href="/group-proposal/" target="_blank" rel="noopener">Mở /group-proposal</a><button class="btn" data-act="sm-add">+ Thêm đối tác gặp tại sự kiện</button><label class="btn" style="cursor:pointer">Nhập file<input type="file" accept="application/json,.json" id="sm-file" hidden></label></div></div>';
+    if (!it.length) return h + '<div class="banner warn">Chưa có danh sách. Bấm <b>Nhập file</b> và chọn <b>summit-hub.json</b> (tạo từ file Excel danh sách gặp).</div>' + giTable(gi);
+    h += '<div class="kpis">' + kpi('Registry mục tiêu', String(cnt(function (x) { return x.group === 'mdf'; })), 'tài trợ được MDF') + kpi('Đã gặp', String(cnt(function (x) { return ['met', 'follow', 'won', 'lost'].indexOf(x.status) >= 0; })), 'trên ' + it.length + ' mục') +
+      kpi('Cần follow-up', String(cnt(function (x) { return x.status === 'follow'; })), 'sau sự kiện') + kpi('Đã chốt', String(cnt(function (x) { return x.status === 'won'; })), 'MDF hoặc Vibe Tết') +
+      kpi('Quan tâm Vibe Tết', String(gi.length), 'từ trang /group-proposal') + '</div>';
+    h += '<div class="filters">' + ['mdf', 'connector', 'later', 'all'].map(function (k) { return '<button class="chip' + (smFilter === k ? ' on' : '') + '" data-smf="' + k + '">' + (k === 'all' ? 'Tất cả' : SM_GROUP[k]) + ' (' + (k === 'all' ? it.length : cnt(function (x) { return x.group === k; })) + ')</button>'; }).join('') + '</div>';
+    var list = it.filter(function (x) { return smFilter === 'all' || x.group === smFilter; }).sort(function (a, b) { return (a.priority || 'D').localeCompare(b.priority || 'D'); });
+    h += '<div class="sm-cards">' + list.map(function (x) {
+      var ppl = (x.people || []).map(function (p) { return esc(p.name); }).join(', ') || esc(x.contactNote || '—');
+      var care = String(x.care || '').split('\n').slice(0, 2).join('\n');
+      return '<div class="sm-card" data-sm="' + esc(x.key) + '"><div class="bar" style="background:' + (SM_BAR[x.priority] || '#646d8f') + '"><b>' + esc(x.company) + '</b><span class="chip-rel">' + esc(x.relation || '') + '</span><span class="pr">' + esc(x.priority || '') + '</span></div>' +
+        '<div class="bd"><div><span class="lbl">Người gặp</span><br>' + ppl + (x.events ? '<span class="s" style="display:block;color:var(--mute);font-size:12px">' + esc(x.events) + '</span>' : '') + '</div>' +
+        '<div><span class="lbl">Mục tiêu</span><br>' + esc(x.goal || '') + '</div>' +
+        (care ? '<div class="care">' + esc(care) + '</div>' : '') +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="lbl">MDF</span> ' + esc(x.mdf || '—') + (x.vibeShare ? ' <span class="pill ' + vbClass(x.vibeShare) + '">Vibe Tết: ' + esc(x.vibeShare) + '</span>' : '') + '</div>' +
+        '<div><button class="linkbtn" data-smbrief="' + esc(x.key) + '">Xem brief đầy đủ →</button></div></div>' +
+        '<div class="ft"><select data-smf-status aria-label="Trạng thái" class="st-' + esc(x.status || 'todo') + '">' + Object.keys(SM_ST).map(function (k) { return '<option value="' + k + '"' + (x.status === k ? ' selected' : '') + '>' + SM_ST[k] + '</option>'; }).join('') + '</select>' +
+        '<input type="date" data-smf-follow value="' + esc(x.followUp || '') + '" aria-label="Ngày follow-up">' +
+        '<textarea data-smf-out placeholder="Kết quả sau gặp, việc cần làm…">' + esc(x.outcome || '') + '</textarea>' +
+        (x.updatedAt ? '<span class="hint" style="grid-column:1/-1">Cập nhật ' + dt(x.updatedAt) + (x.updatedBy ? ' · ' + esc(x.updatedBy) : '') + '</span>' : '') + '</div></div>';
+    }).join('') + '</div>';
+    return h + giTable(gi);
+  }
+  function giTable(gi) {
+    var GS = { new: 'Mới', contacted: 'Đã liên hệ', won: 'Đã chốt', lost: 'Không tham gia' };
+    var PK = { title: 'Title $3,000', builder: 'Builder $1,500', drop: 'Domain Drop $600', unsure: 'Chưa chọn' };
+    return '<section class="panel" style="margin-top:18px"><h2>Đăng ký quan tâm Vibe Tết (trang /group-proposal)</h2><div class="table-wrap" style="border:0"><table><thead><tr><th>Thời gian</th><th>Registry</th><th>Gói</th><th>Liên hệ</th><th>Lời nhắn</th><th>Trạng thái</th></tr></thead><tbody>' +
+      (gi.length ? gi.map(function (g) {
+        return '<tr><td>' + dt(g.at) + '</td><td><b>' + esc(g.registry) + '</b></td><td>' + esc(PK[g.pkg] || g.pkg) + '</td><td>' + esc(g.name) + '<span class="s">' + esc(g.email) + '</span></td><td>' + esc(g.message || '') + '</td>' +
+          '<td><select data-gi="' + esc(g.id) + '">' + Object.keys(GS).map(function (k) { return '<option value="' + k + '"' + (g.status === k ? ' selected' : '') + '>' + GS[k] + '</option>'; }).join('') + '</select></td></tr>';
+      }).join('') : '<tr><td colspan="6" class="empty">Chưa có registry nào gửi form.</td></tr>') + '</tbody></table></div></section>';
+  }
+  function openSmBrief(key) {
+    var x = (D.summit.items || []).filter(function (i) { return i.key === key; })[0] || { key: '', company: '', people: [], group: 'mdf', priority: 'B', relation: 'Mới' };
+    var F = [['company', 'Công ty', 1], ['who', 'Họ là ai', 2], ['background', 'Bối cảnh & số liệu', 4], ['goal', 'Mục tiêu buổi gặp', 2], ['talk', 'Nói gì', 4], ['care', '⚠ Cần chú ý', 5], ['mdf', 'Gói MDF đề xuất', 1], ['vibe', 'Vibe Tết (gói & góc nói)', 2], ['next', 'Bước tiếp theo', 2], ['contactNote', 'Ghi chú liên hệ', 2]];
+    var ppl = (x.people || []).map(function (p) { return '<div><b>' + esc(p.name) + '</b>' + (p.email ? ' · ' + esc(p.email) : '') + (p.wa ? ' · WhatsApp ' + esc(p.wa) : '') + (p.li ? ' · <a href="' + esc(p.li) + '" target="_blank" rel="noopener">LinkedIn</a>' : '') + '</div>'; }).join('');
+    var h = '<div class="drawer-bg" data-close></div><aside class="drawer wide sm-brief" role="dialog" aria-modal="true" aria-labelledby="dr-title" tabindex="-1"><button class="x" data-close aria-label="Đóng">×</button>' +
+      '<h2 id="dr-title">' + (x.key ? esc(x.company) : 'Thêm đối tác gặp tại sự kiện') + '</h2>' + (ppl ? '<div style="margin:6px 0 10px;font-size:14px">' + ppl + '</div>' : '') +
+      '<form id="sm-form" style="display:grid;gap:10px">' +
+      '<div class="row2"><label class="f">Nhóm<select class="i" name="group">' + Object.keys(SM_GROUP).map(function (k) { return '<option value="' + k + '"' + (x.group === k ? ' selected' : '') + '>' + SM_GROUP[k] + '</option>'; }).join('') + '</select></label>' +
+      '<label class="f">Ưu tiên<select class="i" name="priority">' + ['A', 'B', 'C'].map(function (k) { return '<option' + (x.priority === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label></div>' +
+      '<label class="f">Chia sẻ Vibe Tết?<select class="i" name="vibeShare">' + ['', 'Có', 'Cân nhắc', 'Không'].map(function (k) { return '<option' + (x.vibeShare === k ? ' selected' : '') + '>' + k + '</option>'; }).join('') + '</select></label>' +
+      F.map(function (f) { return '<label class="f">' + f[1] + (f[2] > 1 ? '<textarea class="i" name="' + f[0] + '" rows="' + f[2] + '">' + esc(x[f[0]] || '') + '</textarea>' : '<input class="i" name="' + f[0] + '" value="' + esc(x[f[0]] || '') + '">') + '</label>'; }).join('') +
+      '<div style="display:flex;gap:8px"><button class="btn primary" type="submit">Lưu</button>' + (x.manual ? '<button class="btn bad" type="button" data-smdel>Xoá</button>' : '') + '</div></form></aside>';
+    var root = $('#drawer-root'); root.innerHTML = h; root.querySelector('.drawer').focus();
+    root.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeDrawer); });
+    root.querySelector('#sm-form').addEventListener('submit', function (e) {
+      e.preventDefault(); var f = e.target, body = { key: x.key };
+      ['group', 'priority', 'vibeShare'].concat(F.map(function (q) { return q[0]; })).forEach(function (k) { body[k] = f[k].value; });
+      api('summit/item', body).then(function () { closeDrawer(); toast('Đã lưu'); load(); }).catch(function (er) { toast(er.message, true); });
+    });
+    var del = root.querySelector('[data-smdel]');
+    if (del) del.addEventListener('click', function () { if (confirm('Xoá ' + x.company + '?')) api('summit/item', { key: x.key, remove: true }).then(function () { closeDrawer(); load(); }); });
+  }
+
   function kpi(l, v, s) { return '<div class="kpi"><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>'; }
   function todoItem(r) {
     var due = '';
@@ -796,6 +884,22 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 
   /* ── bindings ── */
   function bind(c) {
+    c.querySelectorAll('[data-smf]').forEach(function (b) { b.addEventListener('click', function () { smFilter = b.getAttribute('data-smf'); render(); }); });
+    c.querySelectorAll('[data-smbrief]').forEach(function (b) { b.addEventListener('click', function () { openSmBrief(b.getAttribute('data-smbrief')); }); });
+    var sma = c.querySelector('[data-act="sm-add"]'); if (sma) sma.addEventListener('click', function () { openSmBrief(''); });
+    var smf = c.querySelector('#sm-file');
+    if (smf) smf.addEventListener('change', function () {
+      var f = smf.files[0]; if (!f) return;
+      f.text().then(function (t) { return api('summit/import', JSON.parse(t)); }).then(function (r) { toast('Đã nhập ' + r.count + ' mục (giữ nguyên trạng thái và ghi chú đã có)'); load(); }).catch(function (e) { toast(e.message || 'File không hợp lệ', true); });
+    });
+    c.querySelectorAll('[data-sm]').forEach(function (card) {
+      var key = card.getAttribute('data-sm');
+      var save = function (b, msg) { b.key = key; api('summit/item', b).then(function () { if (msg) toast(msg); var it = D.summit.items.filter(function (i) { return i.key === key; })[0]; if (it) Object.assign(it, b); }).catch(function (e) { toast(e.message, true); }); };
+      var st = card.querySelector('[data-smf-status]'); st.addEventListener('change', function () { st.className = 'st-' + st.value; save({ status: st.value }, 'Đã cập nhật'); });
+      card.querySelector('[data-smf-follow]').addEventListener('change', function (e) { save({ followUp: e.target.value }, 'Đã lưu ngày follow-up'); });
+      card.querySelector('[data-smf-out]').addEventListener('change', function (e) { save({ outcome: e.target.value }, 'Đã lưu ghi chú'); });
+    });
+    c.querySelectorAll('[data-gi]').forEach(function (s) { s.addEventListener('change', function () { api('group-interest', { id: s.getAttribute('data-gi'), status: s.value }).then(function () { toast('Đã cập nhật'); }); }); });
     c.querySelectorAll('[data-rep]').forEach(function (b) { b.addEventListener('click', function () { reportView = b.getAttribute('data-rep'); render(); }); });
     c.querySelectorAll('[data-cedit]').forEach(function (b) { b.addEventListener('click', function () { openContact(b.getAttribute('data-cedit')); }); });
     var mn = c.querySelector('[data-act="reg-manual"]'); if (mn) mn.addEventListener('click', openManual);

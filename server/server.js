@@ -546,7 +546,7 @@ async function admin(req, res, url) {
     return send(res, 200, {
       me: who, security: { email: ADMIN_EMAIL, totpAt: db.auth.totpAt || null, recoveryLeft: (db.auth.recovery || []).length, passwordSetAt: db.auth.passwordSetAt || null }, mailProvider: mailer.provider, baseUrl: BASE_URL, status: publicStatus(), settings: db.settings, stats: stats(),
       registrations: db.registrations.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt)).map(publicReg),
-      audit: db.audit.slice(0, 200), mailLog: db.mailLog.slice(0, 200), outreach: getOutreach().summary()
+      audit: db.audit.slice(0, 200), mailLog: db.mailLog.slice(0, 200), outreach: getOutreach().summary(), summit: db.summit, groupInterest: db.groupInterest.slice(0, 200)
     });
   }
   const m = p.match(/^\/admin\/api\/reg\/([\w-]+)$/);
@@ -625,6 +625,42 @@ async function admin(req, res, url) {
     if (b.notify !== false) mailed = await sendMail(status === 'confirmed' ? emails.confirmed(r, st) : emails.received(r, st), r);
     return send(res, 200, { ok: true, id: r.id, ref: r.ref, mailed, obligationUrl: status === 'confirmed' ? emails.obligationLink(r) : null });
   }
+  // Domain Summit hub: meeting list imported from the prepared workbook (JSON), then tracked here.
+  if (p === '/admin/api/summit/import' && req.method === 'POST') {
+    const b = await readJson(req, 2e6);
+    if (!Array.isArray(b.items)) return send(res, 400, { error: 'File không đúng định dạng (thiếu items).' });
+    const keep = new Map((db.summit.items || []).map((x) => [x.key, x]));
+    db.summit = { event: b.event || null, importedAt: iso(now()), items: b.items.slice(0, 300).map((x) => {
+      const old = keep.get(x.key) || {};
+      return Object.assign({}, x, { status: old.status || x.status || 'todo', outcome: old.outcome || '', followUp: old.followUp || '', updatedAt: old.updatedAt || null, updatedBy: old.updatedBy || '' });
+    }) };
+    for (const [k, v] of keep) if (v.manual && !db.summit.items.some((x) => x.key === k)) db.summit.items.push(v);
+    store.audit('summit import', null, who, db.summit.items.length + ' mục'); store.save();
+    return send(res, 200, { ok: true, count: db.summit.items.length });
+  }
+  if (p === '/admin/api/summit/item' && req.method === 'POST') {
+    const b = await readJson(req, 64e3);
+    const t = (v, n) => String(v == null ? '' : v).slice(0, n);
+    if (b.remove) { db.summit.items = db.summit.items.filter((x) => x.key !== b.key); store.save(); return send(res, 200, { ok: true }); }
+    let it = db.summit.items.find((x) => x.key === b.key);
+    if (!it) {
+      if (t(b.company, 120).trim().length < 2) return send(res, 400, { error: 'Nhập tên công ty.' });
+      it = { key: 'm-' + crypto.randomBytes(6).toString('hex'), manual: true, priority: 'B', group: 'mdf', relation: 'Mới', company: '', people: [], status: 'todo' };
+      db.summit.items.push(it);
+    }
+    for (const k of ['company', 'who', 'background', 'goal', 'talk', 'care', 'mdf', 'vibeShare', 'vibe', 'next', 'outcome', 'followUp', 'relation', 'priority', 'group', 'status', 'contactNote']) if (k in b) it[k] = t(b[k], 3000);
+    it.updatedAt = iso(now()); it.updatedBy = who;
+    store.save();
+    return send(res, 200, { ok: true, item: it });
+  }
+  if (p === '/admin/api/group-interest' && req.method === 'POST') {
+    const b = await readJson(req);
+    const x = db.groupInterest.find((g) => g.id === b.id);
+    if (!x) return send(res, 404, { error: 'Không tìm thấy.' });
+    if (['new', 'contacted', 'won', 'lost'].includes(b.status)) x.status = b.status;
+    if (typeof b.note === 'string') x.note = b.note.slice(0, 1000);
+    store.save(); return send(res, 200, { ok: true });
+  }
   if (p === '/admin/api/export.csv' && req.method === 'GET') return send(res, 200, csv(), { 'Content-Type': 'text/csv; charset=utf-8', 'Content-Disposition': 'attachment; filename="mdf-2027-registrations.csv"' });
   if (p === '/admin/api/test-email' && req.method === 'POST') {
     const b = await readJson(req);
@@ -675,6 +711,22 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, fs.readFileSync(f.path), { 'Content-Type': 'application/pdf', 'Content-Disposition': `inline; filename="${f.filename.replace(/[^\x20-\x7e]/g, '')}"`, 'X-Robots-Tag': 'noindex', 'Referrer-Policy': 'no-referrer' });
     }
     if (url.pathname.startsWith('/admin/api/')) return await admin(req, res, url);
+    if (url.pathname === '/api/group-interest' && req.method === 'POST') {
+      const ip = clientIp(req);
+      if (limited('gi:' + ip, 5, 3600e3)) return send(res, 429, { error: 'Too many requests. Please email marcom@matbao.com.' });
+      const b = await readJson(req);
+      if (b.website || (typeof b.elapsedMs === 'number' && b.elapsedMs < 3000)) return send(res, 400, { error: 'Please try again.' });
+      const t = (v, n) => String(v || '').trim().slice(0, n);
+      const x = { id: crypto.randomUUID(), at: iso(now()), registry: t(b.registry, 120), pkg: ['title', 'builder', 'drop', 'unsure'].includes(b.pkg) ? b.pkg : 'unsure',
+        name: t(b.name, 80), email: t(b.email, 120).toLowerCase(), message: t(b.message, 1500), status: 'new', ip };
+      if (x.registry.length < 2 || x.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.email)) return send(res, 400, { error: 'Please fill in your registry, name and a valid work email.' });
+      db.groupInterest.unshift(x);
+      store.audit('group interest', null, x.email, x.registry + ' · ' + x.pkg);
+      store.save();
+      await sendMail(emails.groupInterest(x, db.settings));
+      return send(res, 200, { ok: true });
+    }
+    if (url.pathname === '/group-proposal') { res.writeHead(301, { Location: '/group-proposal/' }); return res.end(); }
     if (url.pathname === '/admin') { res.writeHead(301, { Location: '/admin/' }); return res.end(); }
     if (req.method === 'GET' || req.method === 'HEAD') return serveStatic(req, res, url);
     send(res, 405, { error: 'Method not allowed' });
