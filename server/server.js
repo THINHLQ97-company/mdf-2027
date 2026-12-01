@@ -648,7 +648,7 @@ async function admin(req, res, url) {
       it = { key: 'm-' + crypto.randomBytes(6).toString('hex'), manual: true, priority: 'B', group: 'mdf', relation: 'Mới', company: '', people: [], status: 'todo' };
       db.summit.items.push(it);
     }
-    for (const k of ['company', 'who', 'background', 'goal', 'talk', 'care', 'mdf', 'vibeShare', 'vibe', 'next', 'outcome', 'followUp', 'relation', 'priority', 'group', 'status', 'contactNote']) if (k in b) it[k] = t(b[k], 3000);
+    for (const k of ['company', 'tlds', 'who', 'background', 'goal', 'talk', 'care', 'mdf', 'vibeShare', 'vibe', 'next', 'outcome', 'followUp', 'relation', 'priority', 'group', 'status', 'contactNote']) if (k in b) it[k] = t(b[k], 3000);
     it.updatedAt = iso(now()); it.updatedBy = who;
     store.save();
     return send(res, 200, { ok: true, item: it });

@@ -167,6 +167,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
 .sm-card .bar .pr { margin-left: auto; font-size: 12px; font-weight: 700; background: rgba(255,255,255,.18); padding: 2px 8px; border-radius: 99px; }
 .sm-card .bd { padding: 12px 14px; display: grid; gap: 8px; font-size: 14px; flex: 1; }
 .sm-card .lbl { font-size: 11px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--mute); }
+.sm-card .sm-tlds { font: 600 13px/19px var(--f-display); color: #0e5a8a; background: #eaf4ff; border-radius: 8px; padding: 6px 10px; }
 .sm-card .care { background: #fff8e6; border-left: 3px solid #f5b400; padding: 8px 10px; border-radius: 0 8px 8px 0; white-space: pre-line; }
 .sm-card .ft { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); background: #fafbfe; }
 .sm-card .ft textarea { grid-column: 1 / -1; min-height: 44px; }
@@ -686,7 +687,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
       var ppl = (x.people || []).map(function (p) { return esc(p.name); }).join(', ') || esc(x.contactNote || '—');
       var care = String(x.care || '').split('\n').slice(0, 2).join('\n');
       return '<div class="sm-card" data-sm="' + esc(x.key) + '"><div class="bar" style="background:' + (SM_BAR[x.priority] || '#646d8f') + '"><b>' + esc(x.company) + '</b><span class="chip-rel">' + esc(x.relation || '') + '</span><span class="pr">' + esc(x.priority || '') + '</span></div>' +
-        '<div class="bd"><div><span class="lbl">Người gặp</span><br>' + ppl + (x.events ? '<span class="s" style="display:block;color:var(--mute);font-size:12px">' + esc(x.events) + '</span>' : '') + '</div>' +
+        '<div class="bd">' + (x.tlds && x.tlds.charAt(0) !== '—' ? '<div class="sm-tlds">' + esc(x.tlds) + '</div>' : '') + '<div><span class="lbl">Người gặp</span><br>' + ppl + (x.events ? '<span class="s" style="display:block;color:var(--mute);font-size:12px">' + esc(x.events) + '</span>' : '') + '</div>' +
         '<div><span class="lbl">Mục tiêu</span><br>' + esc(x.goal || '') + '</div>' +
         (care ? '<div class="care">' + esc(care) + '</div>' : '') +
         '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="lbl">MDF</span> ' + esc(x.mdf || '—') + (x.vibeShare ? ' <span class="pill ' + vbClass(x.vibeShare) + '">Vibe Tết: ' + esc(x.vibeShare) + '</span>' : '') + '</div>' +
@@ -709,7 +710,7 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
   }
   function openSmBrief(key) {
     var x = (D.summit.items || []).filter(function (i) { return i.key === key; })[0] || { key: '', company: '', people: [], group: 'mdf', priority: 'B', relation: 'Mới' };
-    var F = [['company', 'Công ty', 1], ['who', 'Họ là ai', 2], ['background', 'Bối cảnh & số liệu', 4], ['goal', 'Mục tiêu buổi gặp', 2], ['talk', 'Nói gì', 4], ['care', '⚠ Cần chú ý', 5], ['mdf', 'Gói MDF đề xuất', 1], ['vibe', 'Vibe Tết (gói & góc nói)', 2], ['next', 'Bước tiếp theo', 2], ['contactNote', 'Ghi chú liên hệ', 2]];
+    var F = [['company', 'Công ty', 1], ['tlds', 'Đuôi tên miền quản lý', 2], ['who', 'Họ là ai', 2], ['background', 'Bối cảnh & số liệu', 4], ['goal', 'Mục tiêu buổi gặp', 2], ['talk', 'Nói gì', 4], ['care', '⚠ Cần chú ý', 5], ['mdf', 'Gói MDF đề xuất', 1], ['vibe', 'Vibe Tết (gói & góc nói)', 2], ['next', 'Bước tiếp theo', 2], ['contactNote', 'Ghi chú liên hệ', 2]];
     var ppl = (x.people || []).map(function (p) { return '<div><b>' + esc(p.name) + '</b>' + (p.email ? ' · ' + esc(p.email) : '') + (p.wa ? ' · WhatsApp ' + esc(p.wa) : '') + (p.li ? ' · <a href="' + esc(p.li) + '" target="_blank" rel="noopener">LinkedIn</a>' : '') + '</div>'; }).join('');
     var h = '<div class="drawer-bg" data-close></div><aside class="drawer wide sm-brief" role="dialog" aria-modal="true" aria-labelledby="dr-title" tabindex="-1"><button class="x" data-close aria-label="Đóng">×</button>' +
       '<h2 id="dr-title">' + (x.key ? esc(x.company) : 'Thêm đối tác gặp tại sự kiện') + '</h2>' + (ppl ? '<div style="margin:6px 0 10px;font-size:14px">' + ppl + '</div>' : '') +
