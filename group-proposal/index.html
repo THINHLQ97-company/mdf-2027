@@ -45,6 +45,22 @@ a { color: var(--cyan-soft); }
 .bars div[data-tip]:hover i { filter: brightness(1.25); }
 #ev-dlg p { margin: 10px 4px 0; font-size: 13px; color: #5a6390; } #ev-dlg code { font-size: 12px; background: #f1f3f8; padding: 1px 5px; border-radius: 4px; }
 #ev-dlg .x { position: absolute; top: 8px; right: 10px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #0b1440; color: #fff; font-size: 20px; cursor: pointer; }
+.cchart { position: relative; display: flex; align-items: flex-end; gap: 10px; height: 230px; margin-top: 30px; padding: 0 4px; border-bottom: 1px solid rgba(255,255,255,.22);
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 25%); background-size: 100% calc(100% - 1px); background-position: bottom; }
+.cchart .col { position: relative; flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; outline: none; cursor: default; }
+.cchart .col i { display: block; width: 100%; max-width: 56px; border-radius: 6px 6px 0 0; transition: filter .15s; }
+.cchart .col em { font-style: normal; font: 600 13px 'Be Vietnam Pro', sans-serif; color: #fff; margin-bottom: 5px; white-space: nowrap; }
+.cchart .col span { position: absolute; top: 100%; margin-top: 7px; font-size: 12.5px; color: var(--mute); white-space: nowrap; }
+.cchart.mem .col i { background: rgba(167,139,250,.6); } .cchart.mem .col.hl i { background: #a78bfa; }
+.cchart.mem .col.est i { background: repeating-linear-gradient(135deg, rgba(167,139,250,.5) 0 6px, rgba(167,139,250,.18) 6px 12px); border: 1.5px dashed rgba(167,139,250,.85); border-bottom: 0; } .cchart.mem .col.est em { color: #d8ccff; }
+.cchart.vw .col i { background: rgba(34,211,238,.45); } .cchart.vw .col.hl i { background: #22d3ee; }
+.cchart .col:hover i, .cchart .col:focus-visible i { filter: brightness(1.3); }
+.cchart .col:focus-visible em { text-decoration: underline; }
+.cchart .col[data-tip]:hover::after, .cchart .col[data-tip]:focus-visible::after { content: attr(data-tip); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); padding: 6px 10px; border-radius: 8px; background: #fff; color: #0b1440; font: 600 13px/18px 'Be Vietnam Pro', sans-serif; width: max-content; max-width: 220px; text-align: center; box-shadow: 0 6px 16px rgba(0,0,0,.35); z-index: 3; }
+.cchart .col:first-child[data-tip]::after { left: 0; transform: none; text-align: left; } .cchart .col:last-child[data-tip]::after { left: auto; right: 0; transform: none; text-align: right; }
+.cchart + .tot { margin-top: 34px; }
+.ch .u { font: 500 13px Barlow, sans-serif; color: var(--mute); }
+@media (max-width: 560px) { .cchart { gap: 5px; height: 190px; } .cchart .col em { font-size: 11px; } .cchart .col span { font-size: 11px; } .cchart.vw .col em { font-size: 10.5px; } }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 h1, h2, h3 { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
 h2 { font-size: 28px; line-height: 36px; margin-bottom: 8px; }
@@ -123,27 +139,11 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
     </div>
     <div class="grid g2" style="margin-top:14px">
       <div class="card" id="evidence-members"><h3 class="ch">New members per month <button class="eye" type="button" data-kind="members" data-ev="/group-proposal/evidence-members.png" data-alt="New members per day. Source: Facebook Group Dashboard: Vibe Coding Chưa?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
-        <div class="bars">
-          <div tabindex="0" data-tip="April–June 2026: ≈2,000 new members (estimate)"><span>Apr–Jun</span><i style="width:11%;background:repeating-linear-gradient(135deg,rgba(167,139,250,.55) 0 6px,rgba(167,139,250,.2) 6px 12px)"></i><span>≈2,000</span></div>
-          <div tabindex="0" data-tip="July 2026: 9,600 new members (weekly report)"><span>Jul 2026</span><i style="width:52%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>9,600</span></div>
-          <div tabindex="0" data-tip="August 2026: ≈4,300 new members (estimate)"><span>Aug 2026</span><i style="width:23%;background:repeating-linear-gradient(135deg,rgba(167,139,250,.55) 0 6px,rgba(167,139,250,.2) 6px 12px)"></i><span>≈4,300</span></div>
-          <div tabindex="0" data-tip="September 2026: ≈5,800 new members (5,432 measured from 4 Sep)"><span>Sep 2026</span><i style="width:32%;background:repeating-linear-gradient(135deg,rgba(167,139,250,.55) 0 6px,rgba(167,139,250,.2) 6px 12px)"></i><span>≈5,800</span></div>
-          <div tabindex="0" data-tip="October 2026: 12,416 new members"><span>Oct 2026</span><i style="width:67%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>12,416</span></div>
-          <div tabindex="0" data-tip="1–29 November 2026: 18,412 new members"><span>Nov 2026*</span><i style="width:100%;background:linear-gradient(90deg,#6d28d9,#a78bfa)"></i><span>18,412</span></div>
-        </div>
+        <div class="cchart mem" role="group" aria-label="New members per month"><div class="col est" tabindex="0" data-tip="April–June 2026: ≈2,000 new members (estimate)"><em>≈2.0K</em><i style="height:calc((100% - 24px) * 0.11)"></i><span>Apr–Jun</span></div><div class="col" tabindex="0" data-tip="July 2026: 9,600 new members (weekly report)"><em>9.6K</em><i style="height:calc((100% - 24px) * 0.52)"></i><span>Jul</span></div><div class="col est" tabindex="0" data-tip="August 2026: ≈4,300 new members (estimate)"><em>≈4.3K</em><i style="height:calc((100% - 24px) * 0.23)"></i><span>Aug</span></div><div class="col est" tabindex="0" data-tip="September 2026: ≈5,800 new members (5,432 measured from 4 Sep)"><em>≈5.8K</em><i style="height:calc((100% - 24px) * 0.32)"></i><span>Sep</span></div><div class="col" tabindex="0" data-tip="October 2026: 12,416 new members"><em>12.4K</em><i style="height:calc((100% - 24px) * 0.67)"></i><span>Oct</span></div><div class="col hl" tabindex="0" data-tip="1–29 November 2026: 18,412 new members"><em>18.4K</em><i style="height:calc((100% - 24px) * 1)"></i><span>Nov*</span></div></div>
         <p class="tot">Total members at month end: <b>≈2K</b> (Jun) → <b>≈12K</b> (Jul) → <b>≈16K</b> (Aug) → <b>≈22K</b> (Sep) → <b>≈34K</b> (Oct) → <b class="now">51,972</b> on 1 Dec. The group opened on 15 April 2026. Striped bars and ≈ are estimates from the group’s weekly reports.</p>
       </div>
-      <div class="card" id="evidence-views"><h3 class="ch">Monthly post views <button class="eye" type="button" data-kind="views" data-ev="/group-proposal/evidence-views.png" data-alt="Daily post views. Source: Facebook Group Dashboard: Vibe Coding Chưa?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
-        <div class="bars">
-          <div tabindex="0" data-tip="April 2026: 47 views"><span>Apr 2026</span><i style="width:2px"></i><span>&lt;0.01M</span></div>
-          <div tabindex="0" data-tip="May 2026: 8,929 views"><span>May 2026</span><i style="width:2px"></i><span>0.01M</span></div>
-          <div tabindex="0" data-tip="June 2026: 165,725 views"><span>Jun 2026</span><i style="width:6.6%"></i><span>0.17M</span></div>
-          <div tabindex="0" data-tip="July 2026: 1,455,744 views"><span>Jul 2026</span><i style="width:58%"></i><span>1.46M</span></div>
-          <div tabindex="0" data-tip="August 2026: 810,856 views"><span>Aug 2026</span><i style="width:32%"></i><span>0.81M</span></div>
-          <div tabindex="0" data-tip="September 2026: 956,843 views"><span>Sep 2026</span><i style="width:38%"></i><span>0.96M</span></div>
-          <div tabindex="0" data-tip="October 2026: 1,217,144 views"><span>Oct 2026</span><i style="width:49%"></i><span>1.22M</span></div>
-          <div tabindex="0" data-tip="1–29 November 2026: 2,495,866 views"><span>Nov 2026*</span><i style="width:100%"></i><span>2.50M</span></div>
-        </div>
+      <div class="card" id="evidence-views"><h3 class="ch">Monthly post views <small class="u">millions</small><button class="eye" type="button" data-kind="views" data-ev="/group-proposal/evidence-views.png" data-alt="Daily post views. Source: Facebook Group Dashboard: Vibe Coding Chưa?"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>Source</button></h3>
+        <div class="cchart vw" role="group" aria-label="Monthly post views in millions"><div class="col" tabindex="0" data-tip="April 2026: 47 views"><em>0</em><i style="height:2px"></i><span>Apr</span></div><div class="col" tabindex="0" data-tip="May 2026: 8,929 views"><em>0.01</em><i style="height:2px"></i><span>May</span></div><div class="col" tabindex="0" data-tip="June 2026: 165,725 views"><em>0.17</em><i style="height:calc((100% - 24px) * 0.066)"></i><span>Jun</span></div><div class="col" tabindex="0" data-tip="July 2026: 1,455,744 views"><em>1.46</em><i style="height:calc((100% - 24px) * 0.58)"></i><span>Jul</span></div><div class="col" tabindex="0" data-tip="August 2026: 810,856 views"><em>0.81</em><i style="height:calc((100% - 24px) * 0.32)"></i><span>Aug</span></div><div class="col" tabindex="0" data-tip="September 2026: 956,843 views"><em>0.96</em><i style="height:calc((100% - 24px) * 0.38)"></i><span>Sep</span></div><div class="col" tabindex="0" data-tip="October 2026: 1,217,144 views"><em>1.22</em><i style="height:calc((100% - 24px) * 0.49)"></i><span>Oct</span></div><div class="col hl" tabindex="0" data-tip="1–29 November 2026: 2,495,866 views"><em>2.50</em><i style="height:calc((100% - 24px) * 1)"></i><span>Nov*</span></div></div>
         <p class="tot">From almost zero in April to 2.5 million views a month; up 3.1× since August.</p>
       </div>
     </div>
