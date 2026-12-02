@@ -718,7 +718,7 @@ const server = http.createServer(async (req, res) => {
       if (b.website || (typeof b.elapsedMs === 'number' && b.elapsedMs < 3000)) return send(res, 400, { error: 'Please try again.' });
       const t = (v, n) => String(v || '').trim().slice(0, n);
       const x = { id: crypto.randomUUID(), at: iso(now()), registry: t(b.registry, 120), pkg: ['title', 'builder', 'drop', 'unsure'].includes(b.pkg) ? b.pkg : 'unsure',
-        name: t(b.name, 80), email: t(b.email, 120).toLowerCase(), message: t(b.message, 1500), status: 'new', ip };
+        name: t(b.name, 80), email: t(b.email, 120).toLowerCase(), message: t(b.message, 1500), timing: ['tet', 'custom', 'unsure'].includes(b.timing) ? b.timing : 'unsure', when: t(b.when, 120), status: 'new', ip };
       if (x.registry.length < 2 || x.name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(x.email)) return send(res, 400, { error: 'Please fill in your registry, name and a valid work email.' });
       db.groupInterest.unshift(x);
       store.audit('group interest', null, x.email, x.registry + ' · ' + x.pkg);

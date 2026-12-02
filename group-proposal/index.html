@@ -61,6 +61,12 @@ a { color: var(--cyan-soft); }
 .cchart + .tot { margin-top: 34px; }
 .ch .u { font: 500 13px Barlow, sans-serif; color: var(--mute); }
 @media (max-width: 560px) { .cchart { gap: 5px; height: 190px; } .cchart .col em { font-size: 11px; } .cchart .col span { font-size: 11px; } .cchart.vw .col em { font-size: 10.5px; } }
+.timing { margin-top: 12px; } .tmc { position: relative; color: #fff; } .tmc.tet { background: linear-gradient(150deg,#7f0a1e,#c8102e 55%,#ff3d5a); border: 1.5px solid #ffd166; } .tmc.own { background: linear-gradient(150deg,#0e3a5e,#5b21b6 70%,#7c3aed); border: 1.5px solid rgba(127,231,255,.6); }
+.tmc small { display: block; font: 600 11px 'Be Vietnam Pro', sans-serif; letter-spacing: 1.5px; text-transform: uppercase; opacity: .85; } .tmc > b { display: block; font: 700 23px/30px 'Be Vietnam Pro', sans-serif; margin-top: 4px; }
+.tmc .when { font: 600 16px 'Be Vietnam Pro', sans-serif; color: #ffd166; } .tmc.own .when { color: #7fe7ff; } .tmc .tag { position: absolute; top: -11px; right: 16px; }
+.tmc .wks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 14px 0 4px; } .tmc .wks div { padding: 8px 4px; border-radius: 10px; background: rgba(0,0,0,.22); text-align: center; font-size: 13px; } .tmc .wks i { display: block; font: 700 16px 'Be Vietnam Pro', sans-serif; font-style: normal; color: #ffd166; }
+.tmc .occ { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0 4px; } .tmc .occ span { padding: 4px 10px; border-radius: 99px; font-size: 13px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); }
+.tmc .list li { color: #fff; }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 h1, h2, h3 { font-family: 'Be Vietnam Pro', Arial, sans-serif; color: var(--ink); margin: 0; text-wrap: balance; }
 h2 { font-size: 28px; line-height: 36px; margin-bottom: 8px; }
@@ -182,7 +188,7 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
   <section id="packages">
     <div class="eyebrow">Partner packages</div>
     <h2>Three ways to join</h2>
-    <p class="lede">Limited to 4 registries for the month, including one Title Partner, so each TLD stays visible.</p>
+    <p class="lede">Limited to 4 registries a month, including one Title Partner, so each TLD stays visible. Run them in the Vibe Tết month or at a time that suits you.</p>
     <div class="grid g3">
       <div class="card pk"><h3>Domain Drop</h3><div class="price">$600<small>/ month</small></div><ul class="list"><li>1 dedicated domain-drop post</li><li>Listed in the pinned Domain toolkit</li><li>1 mention in Vibe Coding Weekly</li><li>Redemption report</li></ul></div>
       <div class="card pk best"><span class="tag">Recommended</span><h3>Builder Partner</h3><div class="price">$1,500<small>/ month</small></div><ul class="list"><li>2 domain drops</li><li>Project of the week on your TLD (2 issues)</li><li>Logo on all challenge posts</li><li>“Best project on your TLD” prize category</li><li>Offer on Vibe Hosting during the month</li><li>Full campaign report</li></ul></div>
@@ -193,6 +199,16 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
       <div class="card"><h3>How the coupons work</h3><ul class="list"><li>You fund only the coupons actually redeemed, through your promotional pricing. We agree the number of codes per drop with you (we suggest 100–300).</li><li>Codes are unique, single-use, valid 30 days, standard names only, one per member and Mat Bao account, and require a link to the member's project.</li><li>Renewals from year 2 are at your standard price.</li></ul></div>
       <div class="card"><h3>What you receive</h3><img src="/group-proposal/mock-report.jpg" width="1096" height="482" loading="lazy" alt="Report mock-up: views, codes claimed, codes redeemed and live sites after 30 days" style="display:block;width:100%;height:auto;border-radius:12px;margin-top:6px"><p class="note">Example figures. Reach, conversion and how many redeemed names have a live site 30 days later.</p></div>
     </div>
+    <h3 style="margin-top:34px">Choose your timing</h3>
+    <div class="grid g2 timing">
+      <div class="card tmc tet"><span class="tag">Recommended</span><small>Option 1 · fixed dates</small><b>Vibe Tết Launch Month</b><div class="when">11 Jan – 7 Feb 2027</div>
+        <div class="wks"><div><i>W1</i>11 Jan</div><div><i>W2</i>18 Jan</div><div><i>W3</i>25 Jan</div><div><i>W4</i>1 Feb</div></div>
+        <ul class="list"><li>Builders ship Tết apps and games together</li><li>Shared challenge, prizes and winners’ showcase</li><li>Up to 4 registries, confirm by 20 Dec 2026</li></ul></div>
+      <div class="card tmc own"><small>Option 2 · flexible dates</small><b>Your own moment</b><div class="when">Any 4 weeks in 2027</div>
+        <div class="occ"><span>TLD birthday</span><span>Anniversary</span><span>New launch</span><span>Your own promo</span></div>
+        <ul class="list"><li>Themed around your TLD, e.g. “.yourtld Birthday Build Week”</li><li>We co-design the drops and the challenge with you</li><li>Book at least 4 weeks before your start date</li></ul></div>
+    </div>
+    <p class="note" style="font-size:15px;color:var(--body)">Same packages, same prices and the same report for both options. The timeline below is for the Vibe Tết month; for your own dates, confirm 4 weeks before the start and receive the report 2 weeks after the end.</p>
     <div class="tl" style="margin-top:14px">
       <div class="card week"><b>by 20 Dec 2026</b>Confirm package and coupon budget</div>
       <div class="card week"><b>by 5 Jan 2027</b>Brand assets and offer details</div>
@@ -210,6 +226,8 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
         <label>Package<select name="pkg"><option value="builder">Builder Partner · $1,500</option><option value="title">Title Partner · $3,000</option><option value="drop">Domain Drop · $600</option><option value="unsure">Not sure yet</option></select></label></div>
       <div class="row" style="margin-top:14px"><label>Your name<input name="name" required maxlength="80"></label>
         <label>Work email<input name="email" type="email" required maxlength="120"></label></div>
+      <div class="row" style="margin-top:14px"><label>Timing<select name="timing"><option value="tet">Vibe Tết · 11 Jan – 7 Feb 2027</option><option value="custom">Our own dates</option><option value="unsure">Not sure yet</option></select></label>
+        <label>Preferred dates or occasion (optional)<input name="when" maxlength="120" placeholder="e.g. our TLD birthday in May 2027"></label></div>
       <label style="margin-top:14px">Message (optional)<textarea name="message" maxlength="1500" placeholder="TLDs you would like to include, coupon budget, questions…"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn primary" type="submit">Send</button><span class="note" style="margin:0">Or email marcom@matbao.com · WhatsApp +84 788 931 808</span></div>
@@ -289,7 +307,7 @@ footer { margin: 60px 0 40px; padding-top: 18px; border-top: 1px solid var(--lin
   var started = Date.now(), f = document.getElementById('gp-form'), msg = document.getElementById('gp-msg');
   f.addEventListener('submit', function (e) {
     e.preventDefault(); msg.className = 'msg'; msg.textContent = '';
-    var d = { registry: f.registry.value, pkg: f.pkg.value, name: f.name.value, email: f.email.value, message: f.message.value, website: f.website.value, elapsedMs: Date.now() - started };
+    var d = { registry: f.registry.value, pkg: f.pkg.value, name: f.name.value, email: f.email.value, message: f.message.value, timing: f.timing.value, when: f.when.value, website: f.website.value, elapsedMs: Date.now() - started };
     if (!d.registry.trim() || !d.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.email.trim())) { msg.className = 'msg bad'; msg.textContent = 'Please fill in your registry, name and a valid work email.'; return; }
     var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
     fetch('/api/group-interest', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })

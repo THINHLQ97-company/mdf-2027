@@ -135,7 +135,7 @@ ${regs.length > 1 ? `<tr><td colspan="2" style="${cell}border-top:1px solid ${C.
         tag: 'group-interest', to: s.teamEmails, replyTo: x.email,
         subject: `[Vibe Tết] ${x.registry} quan tâm: ${pk}`,
         html: layout('Vibe Tết interest', eyebrow('Vibe Tết Launch Month') + h1(`${esc(x.registry)} quan tâm chương trình group`) +
-          p(`<b>Gói:</b> ${esc(pk)}<br><b>Người liên hệ:</b> ${esc(x.name)} · ${esc(x.email)}`) + (x.message ? p(`<b>Lời nhắn:</b><br>${esc(x.message).replace(/\n/g, '<br>')}`) : '') +
+          p(`<b>Gói:</b> ${esc(pk)}<br><b>Thời gian:</b> ${esc({ tet: 'Vibe Tết (11/1 – 7/2/2027)', custom: 'Tự chọn thời gian', unsure: 'Chưa chọn' }[x.timing] || 'Chưa chọn')}${x.when ? ' · ' + esc(x.when) : ''}<br><b>Người liên hệ:</b> ${esc(x.name)} · ${esc(x.email)}`) + (x.message ? p(`<b>Lời nhắn:</b><br>${esc(x.message).replace(/\n/g, '<br>')}`) : '') +
           p('Xem và cập nhật trạng thái trong dashboard, tab Domain Summit.')),
         text: `${x.registry} quan tâm Vibe Tết: ${pk}. ${x.name} <${x.email}>. ${x.message || ''}`
       };

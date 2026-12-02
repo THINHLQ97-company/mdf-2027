@@ -704,11 +704,11 @@ dl.kv dd { margin: 0; overflow-wrap: anywhere; }
   function giTable(gi) {
     var GS = { new: 'Mới', contacted: 'Đã liên hệ', won: 'Đã chốt', lost: 'Không tham gia' };
     var PK = { title: 'Title $3,000', builder: 'Builder $1,500', drop: 'Domain Drop $600', unsure: 'Chưa chọn' };
-    return '<section class="panel" style="margin-top:18px"><h2>Đăng ký quan tâm Vibe Tết (trang /group-proposal)</h2><div class="table-wrap" style="border:0"><table><thead><tr><th>Thời gian</th><th>Registry</th><th>Gói</th><th>Liên hệ</th><th>Lời nhắn</th><th>Trạng thái</th></tr></thead><tbody>' +
+    return '<section class="panel" style="margin-top:18px"><h2>Đăng ký quan tâm Vibe Tết (trang /group-proposal)</h2><div class="table-wrap" style="border:0"><table><thead><tr><th>Thời gian</th><th>Registry</th><th>Gói</th><th>Thời gian</th><th>Liên hệ</th><th>Lời nhắn</th><th>Trạng thái</th></tr></thead><tbody>' +
       (gi.length ? gi.map(function (g) {
-        return '<tr><td>' + dt(g.at) + '</td><td><b>' + esc(g.registry) + '</b></td><td>' + esc(PK[g.pkg] || g.pkg) + '</td><td>' + esc(g.name) + '<span class="s">' + esc(g.email) + '</span></td><td>' + esc(g.message || '') + '</td>' +
+        return '<tr><td>' + dt(g.at) + '</td><td><b>' + esc(g.registry) + '</b></td><td>' + esc(PK[g.pkg] || g.pkg) + '</td><td>' + esc({ tet: 'Vibe Tết', custom: 'Tự chọn', unsure: 'Chưa chọn' }[g.timing] || '—') + (g.when ? '<span class="s">' + esc(g.when) + '</span>' : '') + '</td><td>' + esc(g.name) + '<span class="s">' + esc(g.email) + '</span></td><td>' + esc(g.message || '') + '</td>' +
           '<td><select data-gi="' + esc(g.id) + '">' + Object.keys(GS).map(function (k) { return '<option value="' + k + '"' + (g.status === k ? ' selected' : '') + '>' + GS[k] + '</option>'; }).join('') + '</select></td></tr>';
-      }).join('') : '<tr><td colspan="6" class="empty">Chưa có registry nào gửi form.</td></tr>') + '</tbody></table></div></section>';
+      }).join('') : '<tr><td colspan="7" class="empty">Chưa có registry nào gửi form.</td></tr>') + '</tbody></table></div></section>';
   }
   function openSmBrief(key) {
     var x = (D.summit.items || []).filter(function (i) { return i.key === key; })[0] || { key: '', company: '', people: [], group: 'mdf', priority: 'B', relation: 'Mới' };
