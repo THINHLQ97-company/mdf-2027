@@ -83,9 +83,9 @@ section { padding: 56px 0 8px; }
 .btn { display: inline-block; padding: 12px 22px; border-radius: 12px; font: 600 15px/20px 'Be Vietnam Pro', sans-serif; text-decoration: none; border: 0; cursor: pointer; }
 .btn.primary { color: #06102e; background: linear-gradient(90deg, var(--cyan), #7f9cff); }
 .btn.ghost { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.35); }
-.hero { position: relative; margin-top: 22px; border-radius: 24px; overflow: hidden; min-height: 440px; display: flex; align-items: flex-end; border: 1px solid var(--line);
-  background: url(/images/email-header.jpg) center 40%/cover no-repeat; }
-.hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(7,11,41,.92), rgba(7,11,41,.55) 55%, rgba(7,11,41,.1)), linear-gradient(0deg, rgba(7,11,41,.7), transparent 50%); }
+.hero { position: relative; margin-top: 22px; border-radius: 24px; overflow: hidden; min-height: 440px; display: flex; align-items: flex-end; border: 0; box-shadow: 0 24px 60px rgba(0,0,0,.35);
+  background: linear-gradient(90deg, rgba(7,11,41,.92), rgba(7,11,41,.55) 55%, rgba(7,11,41,.1)), linear-gradient(0deg, rgba(7,11,41,.7), transparent 50%), url(/images/email-header.jpg) center 40%/cover no-repeat #070b29;
+  background-origin: border-box; background-clip: border-box; }
 .hero > div { position: relative; z-index: 1; padding: 40px; max-width: 640px; }
 .hero h1 { font-size: 52px; line-height: 58px; margin-bottom: 12px; }
 .hero p { font-size: 19px; color: #fff; margin: 0 0 22px; }
